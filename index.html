@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Journey - Sandy</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* Music Toggle Button */
+        #music-control {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            background: rgba(255, 105, 180, 0.3);
+            border: 1px solid #ff69b4;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .scroll-container {
+            padding: 10px;
+        }
+
+        .memory-section {
+            min-height: 25vh; /* Reduced space significantly */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 10px;
+            border-bottom: 1px solid #111;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            font-weight: bold;
+            line-height: 1.4;
+            max-width: 90%;
+        }
+
+        /* Your Colors */
+        .green { color: #00ff00; }
+        .yellow { color: #ffff00; }
+        .violet { color: #ee82ee; }
+        .red { color: #ff0000; }
+        .white { color: #ffffff; }
+        .shiny-purple { color: #bf00ff; text-shadow: 0 0 8px #bf00ff; }
+        .pink-text { color: #ff69b4; }
+        .golden { color: #ffd700; text-shadow: 0 0 8px #ffd700; }
+        .blue { color: #3498db; }
+        .baby-pink { color: #f4c2c2; font-size: 1.4rem; }
+
+        #final-button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            margin: 50px 0;
+        }
+
+        #surprise-msg {
+            display: none;
+            color: #b026ff;
+            padding: 30px 15px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            text-align: left;
+            background: #050505;
+        }
+
+        .sparkle {
+            color: #f1c40f;
+            text-shadow: 0 0 8px #f1c40f, 0 0 12px #fff;
+            font-weight: bold;
+        }
+
+        h1 { margin-top: 40px; color: #ff69b4; font-size: 2rem; }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+
+    <button id="music-control" onclick="toggleMusic()">🎵 Play Music</button>
+
+    <div class="scroll-container">
+        <h1>Our Story</h1>
+        
+        <div class="memory-section green"><div class="description">March 8, 10 PM – The First meet of ours</div></div>
+        <div class="memory-section yellow"><div class="description">May – Our Pics first time shared. First audio and video calls.</div></div>
+        <div class="memory-section violet"><div class="description">June 3 – You gave me my biggest gift of my life.</div></div>
+        <div class="memory-section red"><div class="description">July 13 – We discussed about our daughter first time.</div></div>
+        <div class="memory-section white"><div class="description">August 20 – Showed me good path and encouraged less bad words.</div></div>
+        <div class="memory-section shiny-purple"><div class="description">September 14 – You gave me your phone number.</div></div>
+        <div class="memory-section pink-text"><div class="description">September 29 – First time you kissed on my chest</div></div>
+        <div class="memory-section golden"><div class="description">November 17 – You gave me the first neck kiss from you.</div></div>
+        <div class="memory-section blue"><div class="description">December – Texted regularly and wanted each other's cuddles.</div></div>
+        <div class="memory-section green"><div class="description">January and February, March – Helped me focus on Grade 10 tests.</div></div>
+        <div class="memory-section white"><div class="description">April – Gave time for me to focus on Grade 11 Entrance test.</div></div>
+        <div class="memory-section baby-pink"><div class="description">Now, April 27th —</div></div>
+
+        <button id="final-button" onclick="revealMessage()">Click for my message 💖</button>
+
+        <div id="surprise-msg">
+            <p>I love you so much Sandy. I learned many <span class="sparkle">morals</span> and <span class="sparkle">knowledge</span> from you. And you became my wife, my darling, my love, my girlfriend, my funny friend, my career guider, my goddess and my Everything. Thank you so much for loving me so much dear.</p>
+            <p>And <span class="sparkle">Happiest Birthday Sandy</span>. My San, may your day be filled with laughter, love, and all the little moments that make life beautiful. You bring so much happiness to everyone around you. May this year bring you endless success, good health, and <span class="sparkle">dreams that come true</span>. 🎉🎂💖</p>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                document.getElementById('music-control').innerHTML = "🎵 Pause Music";
+            } else {
+                audio.pause();
+                document.getElementById('music-control').innerHTML = "🎵 Play Music";
+            }
+        }
+
+        function revealMessage() {
+            document.getElementById('final-button').style.display = 'none';
+            const msg = document.getElementById('surprise-msg');
+            msg.style.display = 'block';
+            msg.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
